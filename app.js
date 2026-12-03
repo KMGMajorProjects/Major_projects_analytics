@@ -2564,7 +2564,7 @@ function exportPDF(secs, withFields) {
   CHARTS.length = 0;
   const logo = ($('.brand-logo') || {}).src || '';
   let html = `<div class="pr-cover"><img src="${logo}" alt="КазМұнайГаз"><h1>Крупные нефтегазовые проекты</h1><p class="pr-sub">Аналитическая справка · данные на ${asofText()}</p>
-    <p class="pr-list">${secs.map(v => EXP_SECTIONS.find(x => x[0] === v)[1]).join(' · ')}</p><p class="pr-org">Департамент поддержки крупных проектов АО НК «КазМунайГаз»<br>Директор департамента — Джилкайдаров Жандос Амиркулович</p><p class="pr-date">Сформировано ${new Date().toLocaleDateString('ru-RU')} · для служебного пользования</p></div>`;
+    <p class="pr-list">${secs.map(v => EXP_SECTIONS.find(x => x[0] === v)[1]).join(' · ')}</p><p class="pr-org">Департамент крупных нефтегазовых проектов АО НК «КазМунайГаз»</p><p class="pr-date">Сформировано ${new Date().toLocaleDateString('ru-RU')} · для служебного пользования</p></div>`;
   secs.forEach(t => {
     html += `<div class="pr-sec">${RENDER[t].all()}</div>`;
     if (withFields) FIELDS.forEach(k => { html += `<div class="pr-sec">${RENDER[t].field(k)}</div>`; });
@@ -2601,9 +2601,9 @@ async function exportPPTX(secs) {
   if (!window.PptxGenJS) await loadScript(['https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js', 'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js']);
   const logo = await logoPNG();
   const pptx = new PptxGenJS();
-  pptx.layout = 'LAYOUT_WIDE'; pptx.title = 'Крупные нефтегазовые проекты'; pptx.company = 'АО НК «КазМунайГаз» — Департамент поддержки крупных проектов'; pptx.author = 'Департамент поддержки крупных проектов АО НК «КазМунайГаз»';
+  pptx.layout = 'LAYOUT_WIDE'; pptx.title = 'Крупные нефтегазовые проекты'; pptx.company = 'АО НК «КазМунайГаз» — Департамент крупных нефтегазовых проектов'; pptx.author = 'Департамент крупных нефтегазовых проектов АО НК «КазМунайГаз»';
   const NAVY = '0B2A4A', BLUE = '0083C9', CYAN = '00AEEF', INK = '1F2D3D', MUTED = '6B7A8F', F = 'Arial';
-  const foot = `© Департамент поддержки крупных проектов АО НК «КазМунайГаз» · данные на ${asofText()}`;
+  const foot = `© Департамент крупных нефтегазовых проектов АО НК «КазМунайГаз» · данные на ${asofText()}`;
   pptx.defineSlideMaster({ title: 'KMG', background: { color: 'FFFFFF' },
     objects: [{ rect: { x: 0, y: 0, w: 13.33, h: 0.1, fill: { color: BLUE } } }, { rect: { x: 0, y: 0.1, w: 13.33, h: 0.03, fill: { color: CYAN } } },
       ...(logo ? [{ image: { x: 11.35, y: 0.3, w: 1.6, h: 0.41, data: logo } }] : []),
@@ -2626,7 +2626,7 @@ async function exportPPTX(secs) {
   t0.addText('Крупные нефтегазовые проекты', { x: 0.6, y: 2.75, w: 12, h: 0.9, fontFace: F, fontSize: 36, bold: true, color: 'FFFFFF' });
   t0.addText(`Аналитическая справка · ${short.join(', ')}`, { x: 0.6, y: 3.65, w: 12, h: 0.5, fontFace: F, fontSize: 18, color: 'BFD9EE' });
   t0.addText(`Данные на ${asofText()} · разделы: ${secs.map(v => EXP_SECTIONS.find(x => x[0] === v)[1]).join(', ')}`, { x: 0.6, y: 4.3, w: 12, h: 0.5, fontFace: F, fontSize: 13, color: 'BFD9EE' });
-  t0.addText('Департамент поддержки крупных проектов АО НК «КазМунайГаз»\nДиректор департамента — Джилкайдаров Жандос Амиркулович', { x: 0.6, y: 5.55, w: 12, h: 0.8, fontFace: F, fontSize: 13, color: 'FFFFFF', valign: 'top' });
+  t0.addText('Департамент крупных нефтегазовых проектов АО НК «КазМунайГаз»', { x: 0.6, y: 5.55, w: 12, h: 0.8, fontFace: F, fontSize: 13, color: 'FFFFFF', valign: 'top' });
   t0.addText(`Сформировано ${new Date().toLocaleDateString('ru-RU')} · для служебного пользования`, { x: 0.6, y: 6.7, w: 8, h: 0.35, fontFace: F, fontSize: 11, color: '8FB3D1' });
 
   const ref = (k, sec) => DATA.refs && DATA.refs[k] && DATA.refs[k][sec];
