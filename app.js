@@ -2197,7 +2197,7 @@ function pjPhases(k) {
 }
 function pjCard(k, p, i) {
   const c = k ? FC(k) : '#8291A5', b = k ? pjGrp(k, p.grp) : null;
-  const res = p.reserves ? `<div class="pj-res">${p.reserves.map(([l, v]) => `<div><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('')}</div>${p.resNote ? `<p class="pj-resn">${esc(p.resNote)}</p>` : ''}` : '';
+  const res = p.reserves ? `<div class="pj-res">${p.reserves.map(([l, v, sub], j) => `<div style="--j:${j}"><span>${esc(l)}</span><b class="${/^\d/.test(v) ? 'cu' : ''}">${esc(v)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`).join('')}</div>${p.resNote ? `<p class="pj-resn">${esc(p.resNote)}</p>` : ''}` : '';
   const prog = p.progress != null ? `<div class="pj-prog" title="прогресс">${rings([{ label: p.progressLabel || 'прогресс', r: p.progress, text: pct(p.progress, 0), color: PJ_SC[p.stage] }])}</div>` : '';
   return `<article class="pj3" id="pj-${esc(p.id)}" style="--c:${c};--s:${PJ_SC[p.stage] || '#8291A5'};--i:${i}">
     <header><div class="pj3-t"><h3>${esc(p.name)}${p.alias ? ` <small>${esc(p.alias)}</small>` : ''}</h3><div class="pj3-meta">${pjStage(p.stage)}${p.owner ? `<span class="pj-own">${esc(p.owner)}</span>` : ''}${p.finish ? `<span class="pj-fin">⏱ ${esc(p.finish)}</span>` : ''}</div></div>${prog}</header>

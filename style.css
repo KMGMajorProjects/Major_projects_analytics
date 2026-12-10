@@ -1252,3 +1252,50 @@ polyline.tf-ln{fill:none}.tf-ah{stroke:none}
 @media (max-width:560px){.gate-card{padding:24px 18px 18px}.utilbar .wrap{gap:6px}.utilbar .theme-btn{font-size:11.5px;padding:3px 8px}}
 .gate{grid-template-columns:minmax(0,1fr);justify-items:center;overflow-y:auto}
 .gate-card{max-width:100%}
+
+/* ===== Стекло и анимации: панели, карточки, виджеты ===== */
+:root{--glass:color-mix(in srgb,var(--surface) 74%,transparent);--glass-b:color-mix(in srgb,#fff 55%,var(--rule));--glass-sh:0 1px 0 rgb(255 255 255/.7) inset,0 1px 2px rgb(12 31 61/.05),0 10px 30px -12px rgb(12 31 61/.14)}
+:root[data-theme="dark"]{--glass:color-mix(in srgb,var(--surface) 68%,transparent);--glass-b:rgb(255 255 255/.09);--glass-sh:0 1px 0 rgb(255 255 255/.06) inset,0 12px 34px -14px rgb(0 0 0/.6)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:color-mix(in srgb,var(--surface) 68%,transparent);--glass-b:rgb(255 255 255/.09);--glass-sh:0 1px 0 rgb(255 255 255/.06) inset,0 12px 34px -14px rgb(0 0 0/.6)}}
+/* мягкий цветной фон под стеклом */
+body:not(.locked)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(900px 520px at 8% 18%,color-mix(in srgb,#00aeef 11%,transparent),transparent 65%),
+             radial-gradient(800px 560px at 95% 45%,color-mix(in srgb,#0060ac 10%,transparent),transparent 65%),
+             radial-gradient(700px 480px at 40% 100%,color-mix(in srgb,#6fb1dc 10%,transparent),transparent 65%);
+  animation:glassDrift 26s ease-in-out infinite alternate}
+@keyframes glassDrift{to{transform:translate3d(-2%,1.5%,0) scale(1.04)}}
+.panel,.op,.pcard,.pj3,.pj-mini,.ov-card,.pass,.fk,.kpis,.tbl-wrap,.params,.fl-detail,.pp-col{
+  background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+  border-color:var(--glass-b);box-shadow:var(--glass-sh)}
+.kpi,.params div{background:transparent}
+.kpis{gap:0}.kpis .kpi{box-shadow:-1px 0 0 var(--glass-b),0 -1px 0 var(--glass-b)}
+.panel{transition:box-shadow .3s,border-color .3s}
+.panel:hover{box-shadow:0 1px 0 rgb(255 255 255/.7) inset,0 2px 4px rgb(12 31 61/.05),0 18px 40px -16px rgb(0 70 140/.22)}
+.op,.pj-mini,.ov-card,.pj3,.pass{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.ov-card:hover,.pj3:hover,.pass:hover{transform:translateY(-3px);box-shadow:0 1px 0 rgb(255 255 255/.7) inset,0 22px 44px -18px rgb(0 70 140/.28)}
+/* блик по стеклу при наведении */
+.pj3,.ov-card,.pass,.op{isolation:isolate}
+.pj3::after,.ov-card::after,.pass::after,.op::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(115deg,transparent 30%,rgb(255 255 255/.35) 48%,transparent 66%);background-size:250% 100%;background-position:120% 0;opacity:0;transition:opacity .3s}
+.op{position:relative}
+.pj3:hover::after,.ov-card:hover::after,.pass:hover::after,.op:hover::after{opacity:1;animation:glassSheen 1.1s cubic-bezier(.2,.8,.2,1)}
+@keyframes glassSheen{from{background-position:120% 0}to{background-position:-30% 0}}
+:root[data-theme="dark"] .pj3::after,:root[data-theme="dark"] .ov-card::after,:root[data-theme="dark"] .pass::after,:root[data-theme="dark"] .op::after{background-image:linear-gradient(115deg,transparent 30%,rgb(255 255 255/.07) 48%,transparent 66%)}
+
+/* стеклянные плитки показателей в карточках проектов */
+.pj-res{gap:12px}
+.pj-res div{position:relative;overflow:hidden;padding:14px 16px 13px;border-radius:12px;border:1px solid var(--glass-b);border-left:0;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--c) 13%,var(--glass)),var(--glass));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:var(--glass-sh);animation:pjPop .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--j,0) * 110ms + 200ms);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.pj-res div::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 30%,#00aeef))}
+.pj-res div::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgb(255 255 255/.45) 50%,transparent 65%);transform:translateX(-120%);animation:tileSheen 6s ease-in-out infinite;animation-delay:calc(var(--j,0) * .5s + 1.4s)}
+@keyframes tileSheen{0%{transform:translateX(-120%)}22%,100%{transform:translateX(120%)}}
+.pj-res div:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgb(255 255 255/.7) inset,0 14px 28px -14px rgb(0 70 140/.3)}
+.pj-res span{font:700 10.5px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.pj-res b{display:block;margin-top:4px;font:800 22px var(--display);letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums}
+.pj-res small{display:block;margin-top:1px;font-size:12px;color:var(--ink-2)}
+:root[data-theme="dark"] .pj-res div::after{background:linear-gradient(110deg,transparent 35%,rgb(255 255 255/.08) 50%,transparent 65%)}
+.pj-ess{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
+@media (prefers-reduced-motion:reduce){body::before,.pj-res div,.pj-res div::after{animation:none!important}}
+@media print{body::before{display:none}.panel,.op,.pcard,.pj3,.pj-mini,.ov-card,.pass,.fk,.kpis,.tbl-wrap,.params{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#fff!important;box-shadow:none!important}}
