@@ -1299,3 +1299,8 @@ body:not(.locked)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-e
 
 @media (prefers-reduced-motion:reduce){body::before,.pj-res div,.pj-res div::after{animation:none!important}}
 @media print{body::before{display:none}.panel,.op,.pcard,.pj3,.pj-mini,.ov-card,.pass,.fk,.kpis,.tbl-wrap,.params{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#fff!important;box-shadow:none!important}}
+
+/* author name */
+.gate-author{text-align:center;font:700 13px var(--body);letter-spacing:.06em;text-transform:uppercase;color:#0f4c81;margin:-14px 0 20px}
+.hero-author{display:inline-flex;align-items:center;gap:10px;margin:16px 0 0;font:600 15px var(--body);color:#fff;letter-spacing:.01em}
+.hero-author span{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#9fd6f5;padding:3px 8px;border:1px solid rgb(159 214 245/.45);border-radius:999px}
